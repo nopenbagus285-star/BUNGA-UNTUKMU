@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>UNTUK ORANG SPESIAL DI HIDUPKU</title>
+<title>UNTUK SAYANGKU</title>
 <style>
   * { box-sizing: border-box;-webkit-tap-highlight-color: transparent; }
   html, body {
@@ -107,8 +107,19 @@
   font-size: 14px;
   line-height: 1.8;
   margin: 0;
+  animation: textFade 0.8s ease;
 }
 
+@keyframes textFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 /* TAMPILAN HP */
 @media (max-width: 700px) {
   #special-message {
@@ -1339,9 +1350,13 @@ document.getElementById('ui').addEventListener('click', e => {
     const nextIdx = FLOWER_KEYS.indexOf(btn.dataset.flower);
 
     // Mengganti ucapan sesuai bunga
-    document.getElementById('flower-quote').textContent =
-      flowerQuotes[btn.dataset.flower];
+   const quote = document.getElementById('flower-quote');
 
+quote.style.animation = 'none';
+quote.textContent = flowerQuotes[btn.dataset.flower];
+
+void quote.offsetWidth;
+quote.style.animation = 'textFade 0.8s ease';
     // Animasi pergantian bunga tetap berjalan
     transitionToFlower(
       btn.dataset.flower,
