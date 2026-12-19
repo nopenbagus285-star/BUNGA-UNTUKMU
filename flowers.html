@@ -1788,6 +1788,19 @@ for (let i = 0; i < 35; i++) {
     </p>
   </div>
 </div>
+ <audio id="background-music" loop>
+  <source src="shape-of-my-heart.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("background-music");
+
+music.volume = 0.5;
+
+music.play().catch(() => {
+  console.log("Musik menunggu izin pemutaran.");
+});
+</script>
  <script>
 document.getElementById("finish-button").addEventListener("click", function () {
   document.getElementById("closing-screen").style.display = "flex";
