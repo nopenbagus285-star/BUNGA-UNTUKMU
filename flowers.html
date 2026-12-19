@@ -197,31 +197,136 @@
   align-items: center;
   justify-content: center;
   padding: 25px;
-  background: radial-gradient(circle, #351526, #080408 75%);
+  overflow: hidden;
+  background: radial-gradient(
+    circle at center,
+    #54243f,
+    #1a0b18 55%,
+    #050306
+  );
+  background-size: 200% 200%;
   color: #ffe4f0;
   text-align: center;
+  animation: closingBackground 8s ease-in-out infinite alternate;
 }
 
+/* ANIMASI CAHAYA LATAR */
+@keyframes closingBackground {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* ANIMASI KONTEN */
 .closing-content {
+  position: relative;
+  z-index: 2;
   max-width: 500px;
-  animation: textFade 1s ease;
+  animation: closingAppear 1.8s ease both;
 }
 
+@keyframes closingAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* JUDUL */
 .closing-content h1 {
   color: #ff9fc5;
   font-size: 34px;
   margin-bottom: 25px;
+  text-shadow: 0 0 15px rgba(255, 130, 190, 0.7);
+  animation: titleGlow 3s ease-in-out infinite alternate;
 }
 
+@keyframes titleGlow {
+  from {
+    text-shadow: 0 0 8px rgba(255, 130, 190, 0.4);
+  }
+  to {
+    text-shadow: 0 0 25px rgba(255, 130, 190, 0.9);
+  }
+}
+
+/* ISI TULISAN */
 .closing-content p {
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.9;
+  animation: closingAppear 2.5s ease both;
 }
 
+/* TULISAN TERAKHIR */
 .closing-signature {
   margin-top: 30px;
   color: #ff9fc5;
   letter-spacing: 2px;
+  animation: signatureFloat 3s ease-in-out infinite;
+}
+
+@keyframes signatureFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* HIASAN BUNGA */
+#closing-screen::before,
+#closing-screen::after {
+  content: "✿";
+  position: absolute;
+  color: rgba(255, 170, 210, 0.35);
+  font-size: 90px;
+  animation: flowerFloat 6s ease-in-out infinite;
+}
+
+#closing-screen::before {
+  top: 12%;
+  left: 12%;
+}
+
+#closing-screen::after {
+  bottom: 12%;
+  right: 12%;
+  animation-delay: 2s;
+}
+
+@keyframes flowerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) rotate(25deg);
+    opacity: 0.8;
+  }
+}
+
+/* TAMPILAN HP */
+@media (max-width: 700px) {
+  .closing-content h1 {
+    font-size: 27px;
+  }
+
+  .closing-content p {
+    font-size: 13px;
+  }
+
+  #closing-screen::before,
+  #closing-screen::after {
+    font-size: 55px;
+  }
 }
 </style>
 </head>
@@ -1657,10 +1762,30 @@ for (let i = 0; i < 35; i++) {
 
 <div id="closing-screen">
   <div class="closing-content">
-    <h1>Terima Kasih ♡</h1>
-    <p>Terima kasih sudah meluangkan waktu untuk melihat bunga-bunga ini.</p>
-    <p>Semoga harimu selalu dipenuhi kebahagiaan.</p>
-    <p class="closing-signature">Sampai jumpa ♡</p>
+    <h1>Terima Kasih Sudah Hadir ♡</h1>
+
+    <p>
+      Setiap bunga memiliki keindahannya sendiri,
+      begitu juga setiap momen yang pernah kita lalui.
+    </p>
+
+    <p>
+      Mungkin bunga-bunga ini hanya bisa mekar di layar,
+      tetapi harapan dan doa yang tersimpan di dalamnya
+      datang dari hati yang tulus.
+    </p>
+
+    <p>
+      Terima kasih sudah menjadi seseorang yang begitu istimewa.
+      Semoga ke mana pun langkahmu pergi,
+      selalu ada kebahagiaan yang menyertai.
+    </p>
+
+    <p class="closing-signature">
+      Tetaplah menjadi dirimu yang indah. ♡
+      <br>
+      — With love
+    </p>
   </div>
 </div>
  <script>
