@@ -1,1 +1,131 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>UNTUK ORANG SPESIAL DI HIDUPKU</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: radial-gradient(
+        ellipse at top,
+        #45152e,
+        #160b16 55%,
+        #050508
+    );
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+main {
+    width: 100%;
+    max-width: 680px;
+    padding: 48px 26px;
+    border: 1px solid rgba(255,190,215,.22);
+    border-radius: 28px;
+    background: rgba(255,255,255,.05);
+    box-shadow: 0 20px 80px rgba(0,0,0,.4);
+}
+
+.flower {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.kicker {
+    color: #f3a7c5;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(28px, 7vw, 48px);
+    line-height: 1.2;
+}
+
+p {
+    color: #e8dce3;
+    line-height: 1.8;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 15px 28px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff8ab8, #c52e70);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(220,60,130,.4);
+}
+
+small {
+    display: block;
+    margin-top: 25px;
+    color: #ad98a4;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flower {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+    <div class="flower">🌹</div>
+
+    <p class="kicker">SEBUAH HADIAH KECIL</p>
+
+    <h1>
+        UNTUK ORANG SPESIAL DI HIDUPKU
+    </h1>
+
+    <p>
+        Ada sesuatu yang ingin aku tunjukkan kepadamu.
+        <br>
+        Semoga bunga sederhana ini bisa membawa senyum untukmu.
+    </p>
+
+    <a href="flowers.html" class="button">
+        Buka Hadiahmu ♡
+    </a>
+
+    <small>
+        Dibuat dengan sepenuh hati.
+    </small>
+
+</main>
+
+</body>
+</html>
+``
