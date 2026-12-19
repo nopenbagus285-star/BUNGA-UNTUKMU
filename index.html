@@ -195,15 +195,19 @@ h1 {
         Semoga bunga sederhana ini bisa membawa senyum untukmu.
     </p>
 
-    <a href="flowers.html" class="button">
-        Buka Hadiahmu sayangg ♡
-    </a>
+   <a href="flowers.html" class="button" id="open-gift">
+    Buka Hadiahmu sayangg ♡
+</a>
 
     <div class="footer">
         Dibuat dengan sepenuh hati.
     </div>
 
 </main>
-
+<script>
+document.getElementById("open-gift").addEventListener("click", function () {
+    sessionStorage.setItem("playFlowerMusic", "yes");
+});
+</script>
 </body>
 </html>
